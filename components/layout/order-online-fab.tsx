@@ -74,7 +74,11 @@ export function OrderOnlineFab() {
       rel="noopener noreferrer"
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      className={`fixed z-[110] inline-flex min-h-12 items-center justify-center rounded-full border border-coal/10 bg-cream px-5 py-3 font-display text-[13px] tracking-[0.04em] text-coal shadow-lg shadow-coal/25 transition-[opacity,transform] duration-300 ease-out right-4 sm:right-6 sm:min-h-14 sm:px-6 sm:text-[14px] sm:tracking-[0.05em] bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-[max(1.25rem,env(safe-area-inset-bottom))] hover:border-coal/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange ${
+      style={{
+        bottom:
+          "calc(var(--holiday-bar-h, 0px) + max(1rem, env(safe-area-inset-bottom)))",
+      }}
+      className={`fixed z-[110] inline-flex min-h-12 items-center justify-center rounded-full border border-coal/10 bg-cream px-5 py-3 font-display text-[13px] tracking-[0.04em] text-coal shadow-lg shadow-coal/25 transition-[opacity,transform] duration-300 ease-out right-4 sm:right-6 sm:min-h-14 sm:px-6 sm:text-[14px] sm:tracking-[0.05em] hover:border-coal/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-2 opacity-0"

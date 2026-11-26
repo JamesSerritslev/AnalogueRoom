@@ -6,6 +6,7 @@ import { LocalBusinessJsonLd } from "@/components/shared/local-business-json-ld"
 import { GoogleAnalytics } from "@/components/layout/google-analytics"
 import { PageTransition } from "@/components/layout/page-transition"
 import { NavGate } from "@/components/layout/nav-gate"
+import { HolidayClosurePopup } from "@/components/layout/holiday-closure-popup"
 import { OrderOnlineFab } from "@/components/layout/order-online-fab"
 import { SiteNavigation } from "@/components/layout/site-navigation"
 import { fontVariables } from "@/lib/fonts"
@@ -68,6 +69,7 @@ export default async function RootLayout({
         <NavGate>
           <SiteNavigation />
           <OrderOnlineFab />
+          <HolidayClosurePopup />
         </NavGate>
         <PageTransition>{children}</PageTransition>
         <GoogleAnalytics />
