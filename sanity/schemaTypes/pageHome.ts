@@ -34,7 +34,7 @@ export const pageHomeType = defineType({
       title: "Meta: hours summary",
       type: "string",
       group: "hero",
-      description: "Compact hours shown in the hero footer strip. E.g. \"Thu–Sat · 4–10 · Sun–Mon · 4–8\"",
+      description: "Compact hours shown in the hero footer strip. E.g. \"Mon–Wed · 4–8 · Thu · 4–10 · Fri–Sat · 12–10 · Sun · 12–8\"",
     }),
     defineField({
       name: "heroMetaLocation",

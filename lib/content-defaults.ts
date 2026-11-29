@@ -21,7 +21,8 @@ export const DEFAULT_SISTER_PROPERTY_URL = "https://www.standingsunwines.com"
 export const DEFAULT_HERO_EYEBROW = "Solvang · California · Est. 2026"
 export const DEFAULT_HERO_LEAD =
   "A vinyl lounge and wine bar in the heart of Solvang, offering a rotating selection of local and imported wines, beers, and non-alcoholic options, all paired with the warmth of music played the way it was meant to be heard."
-export const DEFAULT_HERO_META_HOURS = "Thu–Sat · 4–10 · Sun–Mon · 4–8"
+export const DEFAULT_HERO_META_HOURS =
+  "Mon–Wed · 4–8 · Thu · 4–10 · Fri–Sat · 12–10 · Sun · 12–8"
 export const DEFAULT_HERO_META_LOCATION = "1693 Mission Drive, Suite D2, Solvang, CA 93463"
 
 // ── Home · Pillars ───────────────────────────────────────────────────────────
@@ -86,15 +87,15 @@ export const DEFAULT_OFFERINGS_FOOD_DESCRIPTION =
 // ── Home · Visit ─────────────────────────────────────────────────────────────
 export const DEFAULT_VISIT_HEADLINE = "When We're Spinning"
 export const DEFAULT_VISIT_BODY =
-  "Doors open Thursday through Monday for easygoing Solvang nightlife. Come early to grab a corner, stay late to find your favorite record on the shelf."
+  "Open every day for easygoing Solvang nightlife. Come early to grab a corner, stay late to find your favorite record on the shelf."
 export const DEFAULT_HOURS: HoursRow[] = [
   { day: "Monday", time: "4pm – 8pm", closed: false },
-  { day: "Tuesday", time: "Closed", closed: true },
-  { day: "Wednesday", time: "Closed", closed: true },
+  { day: "Tuesday", time: "4pm – 8pm", closed: false },
+  { day: "Wednesday", time: "4pm – 8pm", closed: false },
   { day: "Thursday", time: "4pm – 10pm", closed: false },
-  { day: "Friday", time: "4pm – 10pm", closed: false },
-  { day: "Saturday", time: "4pm – 10pm", closed: false },
-  { day: "Sunday", time: "4pm – 8pm", closed: false },
+  { day: "Friday", time: "12pm – 10pm", closed: false },
+  { day: "Saturday", time: "12pm – 10pm", closed: false },
+  { day: "Sunday", time: "12pm – 8pm", closed: false },
 ]
 
 // ── About ────────────────────────────────────────────────────────────────────
@@ -102,7 +103,7 @@ export const DEFAULT_ABOUT_STORY_PARAGRAPHS = [
   "Analogue Room in downtown Solvang opened in July 2026.",
   "Located at 1693 Mission Drive, Suite D2 in Founder's Square, the venue is a vinyl listening lounge, wine and beer bar, bottle shop, and pizza kitchen designed as a gathering place for music lovers and visitors in the Santa Ynez Valley.",
   "Founded by John Wright, owner of Standing Sun Wines, the space features a high-fidelity sound system, a curated vinyl-only music program, and a rotating selection of wines, craft beers, and nonalcoholic drinks. The food program, led by Joe Blanchard, offers focaccia-style pizzas and salads.",
-  "Analogue Room is open Thursday through Saturday from 4–10 p.m., and Sunday and Monday from 4–8 p.m. Closed Tuesday and Wednesday.",
+  "Analogue Room is open Monday through Wednesday from 4–8 p.m., Thursday from 4–10 p.m., Friday and Saturday from 12–10 p.m., and Sunday from 12–8 p.m.",
 ] as const
 
 export const DEFAULT_TEAM_INTRO =
@@ -129,7 +130,7 @@ export const DEFAULT_ABOUT_FAQ = [
   {
     question: "What are your hours?",
     answer:
-      "Thursday through Saturday 4–10 p.m., Sunday and Monday 4–8 p.m. Closed Tuesday and Wednesday. We're open later than most of downtown Solvang!",
+      "Monday through Wednesday 4–8 p.m., Thursday 4–10 p.m., Friday and Saturday 12–10 p.m., and Sunday 12–8 p.m. We're open later than most of downtown Solvang!",
   },
   {
     question: "What kind of music do you play?",

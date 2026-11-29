@@ -395,9 +395,10 @@ export default async function OktoberfestSolvangPage() {
             Analogue Room is a vinyl bar and lounge at {VENUE_ADDRESS_SINGLE_LINE}.
             For <strong>Oktoberfest near Solvang</strong>, travelers staying in
             Buellton or Los Olivos will find downtown Solvang a short drive. The
-            same is true from Santa Ynez or Santa Barbara. Hours on typical nights
-            are Thursday through Saturday 4pm to 10pm. Sunday and Monday run
-            4pm to 8pm. Confirm the Oktoberfest event listing for any special
+            same is true from Santa Ynez or Santa Barbara. Hours are Monday
+            through Wednesday 4pm to 8pm, Thursday 4pm to 10pm, Friday and
+            Saturday noon to 10pm, and Sunday noon to 8pm. Confirm the Oktoberfest
+            event listing for any special
             timing on September 25.
           </p>
           <p className={P_CLASS}>

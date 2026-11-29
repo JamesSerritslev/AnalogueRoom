@@ -19,7 +19,7 @@ const FAQ_ITEMS = [
   {
     question: "Is Analogue Room a bar open late in Solvang?",
     answer:
-      "Yes. We're one of the later bars in downtown Solvang: Thursday through Saturday 4pm to 10pm, Sunday and Monday 4pm to 8pm. Closed Tuesday and Wednesday.",
+      "Yes. We're one of the later bars in downtown Solvang. Monday through Wednesday we're open 4pm to 8pm, Thursday 4pm to 10pm, Friday and Saturday noon to 10pm, and Sunday noon to 8pm.",
   },
   {
     question: "Do you have a live DJ?",
@@ -95,11 +95,12 @@ export function EventsSeoContent() {
             <div className="mb-5 h-px w-8 bg-orange" />
             <div className="font-body max-w-[540px] space-y-4 text-[15px] leading-relaxed text-coal/85">
               <p>
-                Most of downtown Solvang winds down early. We don&apos;t. Thursday
-                through Saturday we&apos;re open until 10pm, serving wine, craft
-                beer, zero-proof pours, and pizza. When the rest of Mission Drive
-                has gone quiet, our vinyl will continue to rotate. Sunday and Monday
-                we close at 8pm. Closed Tuesday and Wednesday.
+                Most of downtown Solvang winds down early. We don&apos;t. Monday
+                through Wednesday we&apos;re open 4pm to 8pm. Thursday we&apos;re
+                open 4pm to 10pm, and Friday and Saturday noon to 10pm, serving
+                wine, craft beer, zero-proof pours, and pizza. Sunday we&apos;re
+                open noon to 8pm. When the rest of Mission Drive has gone quiet,
+                our vinyl will continue to rotate.
               </p>
               <p>
                 Come for a{" "}

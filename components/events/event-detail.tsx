@@ -137,10 +137,11 @@ export function EventDetail({
           <p>
             Analogue Room sits at 1693 Mission Drive, Suite D2, in Founder&apos;s
             Square in downtown Solvang. It is a listening lounge first: vinyl
-            through a high-fidelity system, not background playlists. Thursday
-            through Saturday we are open 4pm to 10pm, later than most of Mission
-            Drive. Sunday and Monday we close at 8pm. Closed Tuesday and
-            Wednesday. Walk in. No cover unless a night on the calendar says
+            through a high-fidelity system, not background playlists. Monday
+            through Wednesday we are open 4pm to 8pm. Thursday we are open 4pm
+            to 10pm, later than most of Mission Drive. Friday and Saturday we
+            are open noon to 10pm. Sunday we are open noon to 8pm. Walk in. No
+            cover unless a night on the calendar says
             otherwise.
           </p>
           <p>

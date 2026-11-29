@@ -44,7 +44,8 @@ const DEFAULT_TAGLINE = "Curation. Intention. Analogue."
 // ── Home · Hero ───────────────────────────────────────────────────────────────
 const DEFAULT_HERO_LEAD =
   "A vinyl lounge and wine bar in the heart of Solvang, offering a rotating selection of local and imported wines, beers, and non-alcoholic options, all paired with the warmth of music played the way it was meant to be heard."
-const DEFAULT_HERO_META_HOURS = "Thu–Sat · 4–10 · Sun–Mon · 4–8"
+const DEFAULT_HERO_META_HOURS =
+  "Mon–Wed · 4–8 · Thu · 4–10 · Fri–Sat · 12–10 · Sun · 12–8"
 const DEFAULT_HERO_META_LOCATION = "1693 Mission Drive, Suite D2, Solvang, CA 93463"
 
 // ── Home · Pillars ────────────────────────────────────────────────────────────
@@ -105,15 +106,15 @@ const DEFAULT_OFFERINGS_FOOD_DESCRIPTION =
 // ── Home · Visit ──────────────────────────────────────────────────────────────
 const DEFAULT_VISIT_HEADLINE = "When We're Spinning"
 const DEFAULT_VISIT_BODY =
-  "Doors open Thursday through Monday for easygoing Solvang nightlife. Come early to grab a corner, stay late to find your favorite record on the shelf."
+  "Open every day for easygoing Solvang nightlife. Come early to grab a corner, stay late to find your favorite record on the shelf."
 const DEFAULT_HOURS = [
-  { _key: "h0", _type: "hoursRow", day: "Monday",    time: "4pm – 8pm", closed: false },
-  { _key: "h1", _type: "hoursRow", day: "Tuesday",   time: "Closed",     closed: true  },
-  { _key: "h2", _type: "hoursRow", day: "Wednesday", time: "Closed",     closed: true  },
+  { _key: "h0", _type: "hoursRow", day: "Monday", time: "4pm – 8pm", closed: false },
+  { _key: "h1", _type: "hoursRow", day: "Tuesday", time: "4pm – 8pm", closed: false },
+  { _key: "h2", _type: "hoursRow", day: "Wednesday", time: "4pm – 8pm", closed: false },
   { _key: "h3", _type: "hoursRow", day: "Thursday", time: "4pm – 10pm", closed: false },
-  { _key: "h4", _type: "hoursRow", day: "Friday",    time: "4pm – 10pm", closed: false },
-  { _key: "h5", _type: "hoursRow", day: "Saturday", time: "4pm – 10pm", closed: false },
-  { _key: "h6", _type: "hoursRow", day: "Sunday",    time: "4pm – 8pm", closed: false },
+  { _key: "h4", _type: "hoursRow", day: "Friday", time: "12pm – 10pm", closed: false },
+  { _key: "h5", _type: "hoursRow", day: "Saturday", time: "12pm – 10pm", closed: false },
+  { _key: "h6", _type: "hoursRow", day: "Sunday", time: "12pm – 8pm", closed: false },
 ]
 
 // ── About ─────────────────────────────────────────────────────────────────────
