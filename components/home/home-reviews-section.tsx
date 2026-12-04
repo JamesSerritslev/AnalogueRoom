@@ -62,6 +62,7 @@ export async function HomeReviewsSection() {
                 ? `${data.userRatingCount} Google review${data.userRatingCount === 1 ? "" : "s"}`
                 : `What people say about ${VENUE_NAME} in Solvang.`}
             </p>
+            <p className="font-body text-[13px] text-coal/55">Newest reviews</p>
           </div>
         ) : (
           <p className="font-body mx-auto mb-10 max-w-[540px] text-[15px] leading-relaxed text-coal/80">
@@ -75,9 +76,11 @@ export async function HomeReviewsSection() {
           {data.reviews.map((review, idx) => (
             <blockquote key={`${review.authorName}-${idx}`} className="border-t border-coal/10 pt-8 text-center sm:pt-10">
                 <StarRow rating={review.rating} className="mb-4 text-sm" />
-                <p className="font-display text-[clamp(20px,2.8vw,26px)] leading-snug text-coal">
-                  &ldquo;{review.text}&rdquo;
-                </p>
+                {review.text ? (
+                  <p className="font-display text-[clamp(20px,2.8vw,26px)] leading-snug text-coal">
+                    &ldquo;{review.text}&rdquo;
+                  </p>
+                ) : null}
                 <footer className="mt-5 font-body text-[14px] text-coal/65">
                   {review.authorUri ? (
                     <a

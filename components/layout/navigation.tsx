@@ -3,7 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
-import { type ReactNode, useEffect, useRef, useState } from "react"
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Wine, MapPin, ExternalLink } from "lucide-react"
 import { scrollToAnchorById } from "@/lib/anchor-scroll"
 import { smoothScrollToY } from "@/lib/smooth-scroll"
@@ -88,6 +88,9 @@ export function Navigation({
   const [mobilePanelTop, setMobilePanelTop] = useState(0)
   const eventCtaExpandedRef = useRef(false)
   const headerRef = useRef<HTMLDivElement>(null)
+  const sideNavFrameRef = useRef<HTMLDivElement>(null)
+  const sideNavContentRef = useRef<HTMLDivElement>(null)
+  const [sideNavScale, setSideNavScale] = useState(1)
   const lastScrollY = useRef(0)
   const phoneDisplay = getVenuePhoneDisplay()
   const phoneTel = getVenuePhoneTelHref()
@@ -251,6 +254,64 @@ export function Navigation({
       window.removeEventListener("resize", update)
     }
   }, [eventCtaExpanded, hasCta, menuOpen, navHidden])
+
+  // Fit every side-nav item in the fixed panel. The panel itself does not scroll.
+  useLayoutEffect(() => {
+    if (!menuOpen) return
+    const frame = sideNavFrameRef.current
+    const content = sideNavContentRef.current
+    if (!frame || !content) return
+
+    const measure = () => {
+      const styles = getComputedStyle(frame)
+      const available =
+        frame.clientHeight -
+        parseFloat(styles.paddingTop) -
+        parseFloat(styles.paddingBottom)
+      if (available <= 0) return
+
+      const nav = content.querySelector("nav")
+      const prev = {
+        transform: content.style.transform,
+        width: content.style.width,
+        height: content.style.height,
+        navFlex: nav?.style.flex ?? "",
+        navMinHeight: nav?.style.minHeight ?? "",
+        navOverflow: nav?.style.overflow ?? "",
+      }
+      content.style.transform = "none"
+      content.style.width = "100%"
+      content.style.height = "auto"
+      if (nav) {
+        nav.style.flex = "0 0 auto"
+        nav.style.minHeight = "auto"
+        nav.style.overflow = "visible"
+      }
+      const needed = content.scrollHeight
+      content.style.transform = prev.transform
+      content.style.width = prev.width
+      content.style.height = prev.height
+      if (nav) {
+        nav.style.flex = prev.navFlex
+        nav.style.minHeight = prev.navMinHeight
+        nav.style.overflow = prev.navOverflow
+      }
+
+      const scale = needed > available + 1 ? available / needed : 1
+      setSideNavScale((current) =>
+        Math.abs(current - scale) < 0.015 ? current : scale,
+      )
+    }
+
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(frame)
+    window.addEventListener("resize", measure)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener("resize", measure)
+    }
+  }, [menuOpen, hoursLine, phoneDisplay])
 
   return (
     <>
@@ -427,13 +488,28 @@ export function Navigation({
         />
         <div
           id="site-mobile-nav"
-          className={`pointer-events-auto absolute inset-y-0 right-0 z-[95] flex w-[min(100%,20rem)] flex-col overflow-hidden border-l border-coal/10 bg-cream shadow-xl transition-transform duration-200 ease-out ${
+          ref={sideNavFrameRef}
+          className={`pointer-events-auto absolute inset-y-0 right-0 z-[95] flex w-[min(100%,20rem)] flex-col overflow-hidden overscroll-none border-l border-coal/10 bg-cream shadow-xl transition-transform duration-200 ease-out sm:w-[min(100%,22rem)] ${
             menuOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
           }`}
           style={{
             paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))",
           }}
         >
+          <div
+            ref={sideNavContentRef}
+            className={`flex min-h-0 flex-col ${
+              sideNavScale < 0.999 ? "" : "h-full"
+            }`}
+            style={
+              sideNavScale < 0.999
+                ? {
+                    transform: `scale(${sideNavScale})`,
+                    transformOrigin: "top left",
+                  }
+                : undefined
+            }
+          >
           <div className="shrink-0 border-b border-coal/10 px-4 py-[clamp(0.35rem,1.2vh,0.65rem)] sm:px-5">
             <p className="font-label text-[10px] tracking-[0.35em] uppercase text-orange">
               Menu
@@ -441,7 +517,11 @@ export function Navigation({
           </div>
 
           <nav
-            className="flex min-h-0 flex-1 flex-col justify-evenly gap-[clamp(0.15rem,0.8vh,0.35rem)] overflow-hidden px-3 py-[clamp(0.25rem,1vh,0.5rem)]"
+            className={
+              sideNavScale < 0.999
+                ? "flex flex-col gap-[clamp(0.1rem,0.6vh,0.3rem)] px-3 py-[clamp(0.2rem,0.8vh,0.4rem)]"
+                : "flex min-h-0 flex-1 flex-col justify-evenly gap-[clamp(0.15rem,0.8vh,0.35rem)] px-3 py-[clamp(0.25rem,1vh,0.5rem)]"
+            }
             aria-label="Mobile"
           >
             {navLinks.map((link) => (
@@ -555,6 +635,7 @@ export function Navigation({
                 />
               </OpenInMapsLink>
             </div>
+          </div>
           </div>
         </div>
       </div>

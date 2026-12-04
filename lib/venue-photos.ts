@@ -64,12 +64,6 @@ export const VENUE_PHOTOS = {
     width: 1787,
     height: 2400,
   },
-  recordWall: {
-    src: "/images/about/10-record-wall.jpg",
-    alt: "Vinyl record wall inside Analogue Room listening lounge in Solvang",
-    width: 2400,
-    height: 1600,
-  },
   shelfGear: {
     src: "/images/about/11-shelf-gear.jpg",
     alt: "Vinyl shelves and hi-fi gear at Analogue Room vinyl lounge in Solvang",

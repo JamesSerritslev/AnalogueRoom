@@ -4,7 +4,8 @@ import { OfferingsScrollLink } from "@/components/home/offerings-scroll-link"
 import { VenuePhotoImg } from "@/components/shared/venue-photo-img"
 import { DEFAULT_ORDER_ONLINE_URL } from "@/lib/content-defaults"
 import { eventPath, formatEventDateShort } from "@/lib/events"
-import { DRINKS_MENU_PATH, FOOD_MENU_PATH } from "@/lib/site-routes"
+import { hostEventCategoryPath } from "@/lib/host-event-pages"
+import { DRINKS_MENU_PATH, FOOD_MENU_PATH, HOST_EVENT_PATH } from "@/lib/site-routes"
 import type { Event } from "@/lib/sanity/types"
 import { VENUE_PHOTOS, type VenuePhoto } from "@/lib/venue-photos"
 
@@ -153,9 +154,32 @@ function categoryBlocks(upcomingEvents: Event[]): CategoryBlock[] {
     photoRight: true,
     body: (
       <>
-        Analogue Room is a great place to host your private events: Birthdays, listening parties, and small gatherings get the vinyl library,
-        bar service, and a room designed for great memories.{" "}
-        <Link href="/host-event" className={LINK_CLASS}>
+        Analogue Room is a private event venue in Solvang for{" "}
+        <Link href={hostEventCategoryPath("birthdays")} className={LINK_CLASS}>
+          birthdays
+        </Link>
+        ,{" "}
+        <Link href={hostEventCategoryPath("listening-party")} className={LINK_CLASS}>
+          listening parties
+        </Link>
+        ,{" "}
+        <Link href={hostEventCategoryPath("bachelorette")} className={LINK_CLASS}>
+          bachelor and bachelorette parties
+        </Link>
+        ,{" "}
+        <Link href={hostEventCategoryPath("welcome-party")} className={LINK_CLASS}>
+          welcome parties
+        </Link>
+        , and{" "}
+        <Link href={hostEventCategoryPath("corporate")} className={LINK_CLASS}>
+          corporate gatherings
+        </Link>
+        . The vinyl library, bar service, and a closed room come with every buyout. If a group is renting for an{" "}
+        <Link href={hostEventCategoryPath("listening-party")} className={LINK_CLASS}>
+          album release
+        </Link>{" "}
+        party, bring a copy of your new record and we will crank it up to celebrate bringing a new creation into the world.{" "}
+        <Link href={HOST_EVENT_PATH} className={LINK_CLASS}>
           Host your event
         </Link>{" "}
         with us in Solvang.

@@ -11,7 +11,8 @@ import { CoverPhotoImg } from "@/components/shared/venue-photo-img"
 import { DEFAULT_FOOD_ORDER_ONLINE_NOTE, DEFAULT_ORDER_ONLINE_URL } from "@/lib/content-defaults"
 import { FOOD_MENU_PDF, FOOD_MENU_PNG } from "@/lib/food-menu"
 import { RevealImage } from "@/components/shared/reveal-image"
-import { DRINKS_MENU_PATH } from "@/lib/site-routes"
+import { hostEventCategoryPath } from "@/lib/host-event-pages"
+import { DRINKS_MENU_PATH, HOST_EVENT_PATH } from "@/lib/site-routes"
 import type { VenuePhoto } from "@/lib/venue-photos"
 import { VENUE_PHOTOS } from "@/lib/venue-photos"
 
@@ -51,7 +52,7 @@ function MenuPdf({ priority = false }: { priority?: boolean }) {
         src={FOOD_MENU_PNG}
         alt="Side Hustle Pizza menu: slices, squares, and salads with prices"
         width={990}
-        height={1529}
+        height={1530}
         sizes="(max-width: 1023px) 100vw, 560px"
         className="h-auto w-full border border-coal/10 shadow-[0_18px_50px_-28px_rgba(28,24,20,0.55)]"
         priority={priority}
@@ -226,16 +227,23 @@ export function FoodMenuView() {
                 order pizza online for pickup
               </a>
               . We&apos;re at 1693 Mission Drive, Suite D2, in Founder&apos;s
-              Square, Solvang. Thursday through Saturday 4pm to 10pm; Sunday and
-              Monday 4pm to 8pm.
+              Square, Solvang. Monday through Wednesday 4pm to 8pm, Thursday 4pm
+              to 10pm, Friday and Saturday noon to 10pm, and Sunday noon to 8pm.
             </p>
             <p>
               Most of downtown Solvang winds down early. We stay open later so
               you can come after a tasting, after dinner, or when you want vinyl
               and a bite without booking a table. Walk in. Order at the bar.
-              Records are already spinning. If you&apos;re planning a birthday
-              or a listening night,{" "}
-              <Link href="/host-event" className={FOOD_SEO_LINK}>
+              Records are already spinning. If you&apos;re planning a{" "}
+              <Link href={hostEventCategoryPath("birthdays")} className={FOOD_SEO_LINK}>
+                birthday
+              </Link>{" "}
+              or a{" "}
+              <Link href={hostEventCategoryPath("listening-party")} className={FOOD_SEO_LINK}>
+                listening night
+              </Link>
+              ,{" "}
+              <Link href={HOST_EVENT_PATH} className={FOOD_SEO_LINK}>
                 Host Your Event
               </Link>{" "}
               covers private bookings.

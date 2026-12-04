@@ -6,18 +6,15 @@ import { HostSelect } from "@/components/host-event/host-select"
 import { scrollToAnchorById } from "@/lib/anchor-scroll"
 import { useDedupedLocationResolution } from "@/hooks/use-deduped-location"
 import { trackHostEventSubmit } from "@/lib/analytics"
+import { HOST_EVENT_TYPE_OPTIONS, hostEventTypeLabel } from "@/lib/host-event-pages"
 import { PRIVACY_PATH } from "@/lib/site-routes"
 
 const INQUIRY_SCROLL_TARGET_ID = "host-event-inquiry-section"
 
-const EVENT_OPTIONS = [
-  { value: "birthday", label: "Birthday Party" },
-  { value: "listening-party", label: "Listening Party" },
-  { value: "corporate", label: "Corporate Event" },
-  { value: "anniversary", label: "Anniversary" },
-  { value: "album-release", label: "Album Release" },
-  { value: "other", label: "Other" },
-] as const
+type InquiryFormProps = {
+  /** Occasion pages pass the matching event type. Guests can still change it. */
+  defaultEventType?: string
+}
 
 const GUEST_OPTIONS = [
   { value: "1-10", label: "1–10 guests" },
@@ -34,10 +31,10 @@ const TIME_OPTIONS = [
   { value: "flexible", label: "Flexible" },
 ] as const
 
-export function InquiryForm() {
+export function InquiryForm({ defaultEventType = "" }: InquiryFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
-  const [eventType, setEventType] = useState("")
+  const [eventType, setEventType] = useState(defaultEventType)
   const [guestCount, setGuestCount] = useState("")
   const [preferredTime, setPreferredTime] = useState("")
   const [formError, setFormError] = useState("")
@@ -67,7 +64,7 @@ export function InquiryForm() {
       lastName: String(fd.get("lastName") ?? "").trim(),
       email: String(fd.get("email") ?? "").trim(),
       phone: String(fd.get("phone") ?? "").trim(),
-      eventType,
+      eventType: hostEventTypeLabel(eventType),
       guestCount,
       preferredDate: String(fd.get("preferredDate") ?? "").trim(),
       preferredTime,
@@ -238,7 +235,7 @@ export function InquiryForm() {
               setEventType(v)
               setFormError("")
             }}
-            options={EVENT_OPTIONS}
+            options={HOST_EVENT_TYPE_OPTIONS}
           />
         </div>
         <div>

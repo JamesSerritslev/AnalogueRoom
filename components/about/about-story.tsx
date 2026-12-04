@@ -19,7 +19,7 @@ const ABOUT_PHOTOS = [
   VENUE_PHOTOS.djRecords,
   VENUE_PHOTOS.blueVinyl,
   VENUE_PHOTOS.analoguePint,
-  VENUE_PHOTOS.recordWall,
+  VENUE_PHOTOS.wineShelf,
   VENUE_PHOTOS.teamBar,
   VENUE_PHOTOS.craftBeer,
   VENUE_PHOTOS.shelfGear,

@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next"
 import { getSiteUrl } from "@/lib/site-url"
+import { hostEventCategoryPaths } from "@/lib/host-event-pages"
 import {
   DRINKS_MENU_PATH,
   FOOD_MENU_PATH,
+  HOST_EVENT_PATH,
   OKTOBERFEST_SOLVANG_PATH,
   PRIVACY_PATH,
 } from "@/lib/site-routes"
@@ -69,10 +71,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
-      path: "/host-event",
+      path: HOST_EVENT_PATH,
       changeFrequency: "monthly",
-      priority: 0.7,
+      priority: 0.8,
     },
+    ...hostEventCategoryPaths().map((path) => ({
+      path,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    })),
     {
       path: PRIVACY_PATH,
       changeFrequency: "yearly",
