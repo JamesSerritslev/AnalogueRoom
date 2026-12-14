@@ -111,17 +111,19 @@ function HomeTodayEventCtaInner({
 
   return (
     <div className="relative border-b border-coal/8">
-      {/* Large format — see-through */}
+      {/* Large format floats over the page. Transform only, so opening it does not shift layout. */}
       <div
-        className={`grid transition-[grid-template-rows] duration-500 ease-in-out motion-reduce:transition-none ${
-          expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-        }`}
+        className="pointer-events-none absolute inset-x-0 top-0 z-30 h-dvh overflow-hidden"
         aria-hidden={!expanded}
       >
-        <div className="min-h-0 overflow-hidden">
+        <div
+          className={`transition-transform duration-500 ease-in-out motion-reduce:transition-none ${
+            expanded ? "translate-y-0" : "-translate-y-full"
+          }`}
+        >
           <div
             className={`flex flex-col bg-cream/50 backdrop-blur-md transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
-              expanded ? "opacity-100" : "pointer-events-none opacity-0"
+              expanded ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
             }`}
           >
             <div className="flex flex-1 items-center gap-4 px-4 py-3 sm:gap-6 sm:px-6 sm:py-4 md:gap-8 md:px-10">
@@ -168,14 +170,8 @@ function HomeTodayEventCtaInner({
         </div>
       </div>
 
-      {/* Minimized bar — solid */}
-      <div
-        className={`grid transition-[grid-template-rows] duration-500 ease-in-out motion-reduce:transition-none ${
-          expanded ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
-        }`}
-        aria-hidden={expanded}
-      >
-        <div className="min-h-0 overflow-hidden">
+      {/* Minimized bar keeps a stable height so the header never grows or shrinks. */}
+      <div aria-hidden={expanded}>
           <div
             className={`relative flex min-h-8 items-center justify-center gap-2 bg-cream/92 px-3 py-1 backdrop-blur-md transition-[opacity,background-color] duration-500 ease-in-out hover:bg-cream/92 motion-reduce:transition-none sm:min-h-9 sm:gap-3 sm:px-6 md:px-10 max-lg:bg-transparent max-lg:backdrop-blur-none max-lg:hover:bg-transparent ${
               expanded ? "pointer-events-none opacity-0" : "opacity-100"
@@ -200,7 +196,6 @@ function HomeTodayEventCtaInner({
               <span className="block translate-y-[0.08em]">See more here! ›</span>
             </Link>
           </div>
-        </div>
       </div>
     </div>
   )
