@@ -6,3 +6,5 @@ export const PRIVACY_PATH = "/privacy"
 export const HOST_EVENT_PATH = "/host-event"
 /** SEO landing page for Solvang Oktoberfest searches. */
 export const OKTOBERFEST_SOLVANG_PATH = "/oktoberfest-solvang"
+/** One-night chef pop-up with Valerie Chique. */
+export const VIN_ILO_PATH = "/vin-ilo"

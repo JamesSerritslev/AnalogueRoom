@@ -7,6 +7,7 @@ import {
   HOST_EVENT_PATH,
   OKTOBERFEST_SOLVANG_PATH,
   PRIVACY_PATH,
+  VIN_ILO_PATH,
 } from "@/lib/site-routes"
 import { eventPath } from "@/lib/events"
 import { OG_IMAGE } from "@/lib/page-metadata"
@@ -64,6 +65,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.95,
       images: [ogImage],
+    },
+    {
+      path: VIN_ILO_PATH,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      images: [`${base}/images/events/vin-ilo-poster.png`],
     },
     {
       path: "/about",

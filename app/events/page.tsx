@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { Footer } from "@/components/layout/footer"
 import { EventsList, PastEventsList } from "@/components/events/events-list"
 import { EventsSeoContent } from "@/components/events/events-seo-content"
@@ -8,6 +9,7 @@ import { DEFAULT_EVENTS_INDEX_INTRO, DEFAULT_INSTAGRAM_URL } from "@/lib/content
 import { buildPageMetadata } from "@/lib/page-metadata"
 import { InteriorHeroText } from "@/components/shared/interior-hero-text"
 import { TrackedInstagramLink } from "@/components/shared/tracked-links"
+import { VIN_ILO_PATH } from "@/lib/site-routes"
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Events · Live DJ & Late Nights at Analogue Room in Solvang",
@@ -59,6 +61,24 @@ export default async function EventsPage() {
         </section>
 
         <section className="mx-auto max-w-[720px] px-4 pb-20 sm:px-6 sm:pb-24 md:px-10 md:pb-28 lg:px-12">
+          <Link
+            href={VIN_ILO_PATH}
+            className="mb-16 block overflow-hidden rounded-2xl border-2 border-[#2c401b] bg-[#ffb9bb] px-6 py-8 text-center text-[#2c401b] transition-colors hover:bg-[#f7a8ab] sm:mb-20 sm:rounded-3xl sm:px-8 sm:py-10"
+          >
+            <p className="font-label mb-3 text-[10px] tracking-[0.45em] uppercase">
+              Chef pop-up
+            </p>
+            <h3 className="font-display mb-3 text-[clamp(28px,4vw,40px)] leading-[1.05]">
+              Vin-Ilo
+            </h3>
+            <div className="mx-auto mb-4 h-0.5 w-10 bg-[#2c401b]" />
+            <p className="font-body text-[15px]">
+              Tuesday, January 19, 2027 · 5pm and 7pm seatings
+            </p>
+            <p className="font-body mt-2 text-[15px] leading-relaxed">
+              Chef Valerie Chique. Ten seats each. Five courses and a wine pairing.
+            </p>
+          </Link>
           <EventsList events={events} />
         </section>
 

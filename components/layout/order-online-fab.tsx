@@ -1,7 +1,9 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { usePathname } from "next/navigation"
 import { DEFAULT_ORDER_ONLINE_URL } from "@/lib/content-defaults"
+import { VIN_ILO_PATH } from "@/lib/site-routes"
 
 const WHAT_WE_ARE_ID = "what-we-are"
 
@@ -10,8 +12,10 @@ const WHAT_WE_ARE_ID = "what-we-are"
  * Hides on scroll down / shows on scroll up until the visitor scrolls past
  * “What You’ll Find Here” (`#what-we-are`); after that it stays visible.
  * Hidden while the mobile side nav is open so it never overlaps the drawer.
+ * Hidden on the Vin-Ilo page so it does not cover Buy tickets.
  */
 export function OrderOnlineFab() {
+  const pathname = usePathname()
   const [scrollVisible, setScrollVisible] = useState(true)
   const [pastWhatYouFind, setPastWhatYouFind] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -64,6 +68,8 @@ export function OrderOnlineFab() {
     window.addEventListener("ar-mobile-nav", onMobileNav)
     return () => window.removeEventListener("ar-mobile-nav", onMobileNav)
   }, [])
+
+  if (pathname === VIN_ILO_PATH) return null
 
   const visible = (pastWhatYouFind || scrollVisible) && !menuOpen
 

@@ -10,6 +10,7 @@ import { HolidayClosurePopup } from "@/components/layout/holiday-closure-popup"
 import { OrderOnlineFab } from "@/components/layout/order-online-fab"
 import { SiteNavigation } from "@/components/layout/site-navigation"
 import { fontVariables } from "@/lib/fonts"
+import { VIN_ILO_PATH } from "@/lib/site-routes"
 import { getSiteUrl } from "@/lib/site-url"
 import { SanityLive } from "@/sanity/lib/live"
 
@@ -60,11 +61,16 @@ export default async function RootLayout({
   const { isEnabled } = await draftMode()
 
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={fontVariables}>
+    <html lang="en" data-scroll-behavior="smooth" className={fontVariables} suppressHydrationWarning>
       <body
         suppressHydrationWarning
         className="font-body min-h-dvh min-w-0 overflow-x-clip bg-cream text-coal antialiased"
       >
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var path=location.pathname;if(path!==${JSON.stringify(VIN_ILO_PATH)}&&path!==${JSON.stringify(VIN_ILO_PATH)}+"/")return;var html=document.documentElement;var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];var type=nav&&nav.type;if(type==="back_forward")return;history.scrollRestoration="manual";html.style.scrollBehavior="auto";var ref="";try{ref=document.referrer?new URL(document.referrer).origin:""}catch(e){}if(type==="reload")html.classList.add("vin-ilo-reload");else if(type==="navigate"&&ref!==location.origin)html.classList.add("vin-ilo-from-outside");scrollTo(0,0);addEventListener("pageshow",function(e){if(e.persisted)return;requestAnimationFrame(function(){requestAnimationFrame(function(){scrollTo(0,0);html.style.scrollBehavior=""})})});}catch(e){}})();`,
+          }}
+        />
         <LocalBusinessJsonLd />
         <NavGate>
           <SiteNavigation />
