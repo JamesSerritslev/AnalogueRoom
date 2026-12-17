@@ -92,7 +92,7 @@ export function TicketTailorWidget() {
   return (
     <>
       <div className="px-5 py-8 text-center text-[#ffb9bb] sm:hidden">
-        <p className="font-display text-[28px] leading-tight">VIN-ILO x Analogue Room</p>
+        <p className="font-body text-[28px] leading-tight">VIN-ILO – Analogue Room</p>
         <p className="mt-3 font-body text-[15px] leading-relaxed">
           Tue Jan 19, 2027
           <br />
