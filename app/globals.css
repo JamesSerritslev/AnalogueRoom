@@ -229,7 +229,7 @@ html {
   }
 }
 
-.vin-ilo-poster-in img {
+.vin-ilo-poster-frame {
   animation: vin-ilo-poster-in 1.55s cubic-bezier(0.16, 1, 0.3, 1) both;
   transform-origin: center center;
 }
@@ -254,17 +254,17 @@ html {
 
 /* Refresh stays put. A visit from Instagram or another site opens the poster
    as if the outside image settled into the page. */
-html.vin-ilo-reload .vin-ilo-poster-in img,
+html.vin-ilo-reload .vin-ilo-poster-frame,
 html.vin-ilo-reload .vin-ilo-cta-in {
   animation: none;
   opacity: 1;
 }
 
-html.vin-ilo-reload .vin-ilo-poster-in img {
+html.vin-ilo-reload .vin-ilo-poster-frame {
   transform: scale(1.06);
 }
 
-html.vin-ilo-from-outside .vin-ilo-poster-in img {
+html.vin-ilo-from-outside .vin-ilo-poster-frame {
   animation: vin-ilo-arrive 1.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -306,7 +306,7 @@ html.vin-ilo-from-outside .vin-ilo-cta-in {
     }
   }
 
-  html.vin-ilo-reload .vin-ilo-poster-in img {
+  html.vin-ilo-reload .vin-ilo-poster-frame {
     transform: none;
   }
 }
@@ -546,18 +546,18 @@ html.vin-ilo-from-outside .vin-ilo-cta-in {
     transform: none !important;
   }
 
-  .vin-ilo-poster-in img,
+  .vin-ilo-poster-frame,
   .vin-ilo-cta-in {
     animation: none !important;
     opacity: 1 !important;
   }
 
-  .vin-ilo-poster-in img {
+  .vin-ilo-poster-frame {
     transform: scale(1.06) !important;
   }
 
   @media (max-width: 639px) {
-    .vin-ilo-poster-in img {
+    .vin-ilo-poster-frame {
       transform: none !important;
     }
   }

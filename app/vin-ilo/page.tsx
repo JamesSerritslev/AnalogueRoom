@@ -126,15 +126,27 @@ export default function VinIloPage() {
             Vin-Ilo x Analogue Room with Chef Valerie Chique
           </h1>
           <figure className="vin-ilo-poster-in flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden">
-            <Image
-              src={POSTER.src}
-              alt={POSTER.alt}
-              width={POSTER.width}
-              height={POSTER.height}
-              priority
-              className="h-auto w-[82%] max-h-[68svh] object-contain object-center sm:h-auto sm:w-auto sm:max-h-full sm:max-w-full sm:object-contain"
-              sizes="100vw"
-            />
+            <div className="vin-ilo-poster-frame relative w-fit max-h-[78svh] max-w-[88%] sm:max-h-full sm:max-w-full">
+              <Image
+                src={POSTER.src}
+                alt={POSTER.alt}
+                width={POSTER.width}
+                height={POSTER.height}
+                priority
+                className="block h-auto w-auto max-h-[78svh] max-w-full sm:max-h-full"
+                sizes="100vw"
+              />
+              <Image
+                src="/images/events/vin-ilo-pour.png"
+                alt=""
+                width={842}
+                height={707}
+                priority
+                aria-hidden
+                className="pointer-events-none absolute h-auto w-[50%]"
+                style={{ left: "47.8%", top: "61.5%" }}
+              />
+            </div>
           </figure>
           <div className="flex shrink-0 justify-center px-4 py-3 sm:pointer-events-none sm:absolute sm:inset-x-0 sm:bottom-4 sm:py-0">
             <a href="#tickets" className={`vin-ilo-cta-in pointer-events-auto ${CTA_CLASS}`}>
