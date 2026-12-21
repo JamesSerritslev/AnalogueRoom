@@ -61,9 +61,8 @@ export function holidayNoticeFor(now = new Date()): HolidayNotice | null {
   if (today >= winterStart && today <= newYearsDay) {
     return {
       id: `winter-holidays-${year}`,
-      message:
-        "We're closed Christmas Eve, Christmas Day, New Year's Eve, and New Year's Day.",
-      barSpace: "9.5rem",
+      message: "Closed Christmas Day and New Year's Day.",
+      barSpace: "6.5rem",
     }
   }
 
