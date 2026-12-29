@@ -130,7 +130,7 @@ export const DEFAULT_ABOUT_FAQ = [
   {
     question: "What are your hours?",
     answer:
-      "Monday through Wednesday 4–8 p.m., Thursday 4–10 p.m., Friday and Saturday 12–10 p.m., and Sunday 12–8 p.m. We're open later than most of downtown Solvang!",
+      "Monday through Wednesday 4–8 p.m., Thursday 4–10 p.m., Friday and Saturday 12–10 p.m., and Sunday 12–8 p.m. We're open later than most of downtown Solvang! On New Year's Eve we open at the usual time for that weekday and stay open late. New Year's Day we are closed. See the New Year's in Solvang page for holiday hours.",
   },
   {
     question: "What kind of music do you play?",

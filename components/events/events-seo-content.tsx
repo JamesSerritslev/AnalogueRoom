@@ -8,7 +8,11 @@ import {
   DEFAULT_INSTAGRAM_HANDLE,
   DEFAULT_INSTAGRAM_URL,
 } from "@/lib/content-defaults"
-import { FOOD_MENU_PATH, OKTOBERFEST_SOLVANG_PATH } from "@/lib/site-routes"
+import {
+  FOOD_MENU_PATH,
+  NEW_YEARS_SOLVANG_PATH,
+  OKTOBERFEST_SOLVANG_PATH,
+} from "@/lib/site-routes"
 import { getSiteUrl } from "@/lib/site-url"
 import { VENUE_PHOTOS } from "@/lib/venue-photos"
 
@@ -19,7 +23,7 @@ const FAQ_ITEMS = [
   {
     question: "Is Analogue Room a bar open late in Solvang?",
     answer:
-      "Yes. We're one of the later bars in downtown Solvang. Monday through Wednesday we're open 4pm to 8pm, Thursday 4pm to 10pm, Friday and Saturday noon to 10pm, and Sunday noon to 8pm.",
+      "Yes. We're one of the later bars in downtown Solvang. Monday through Wednesday we're open 4pm to 8pm, Thursday 4pm to 10pm, Friday and Saturday noon to 10pm, and Sunday noon to 8pm. On New Year's Eve we are open late. New Year's Day we are closed.",
   },
   {
     question: "Do you have a live DJ?",
@@ -111,7 +115,11 @@ export function EventsSeoContent() {
                 <Link href={OKTOBERFEST_SOLVANG_PATH} className={LINK_CLASS}>
                   Oktoberfest in Solvang
                 </Link>
-                {"? Analogue Room Oktoberfest is on September 25, 2026."}
+                {"? Analogue Room Oktoberfest is on September 25, 2026. Looking for "}
+                <Link href={NEW_YEARS_SOLVANG_PATH} className={LINK_CLASS}>
+                  New Year&apos;s in Solvang
+                </Link>
+                {"? We are open late on New Year's Eve."}
               </p>
             </div>
           </div>

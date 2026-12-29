@@ -3,6 +3,7 @@
 import { ExternalLink } from "lucide-react"
 import { FacebookIcon } from "@/components/icons/facebook-icon"
 import { InstagramIcon } from "@/components/icons/instagram-icon"
+import { HolidayHoursNote } from "@/components/shared/holiday-hours-note"
 import { OpenInMapsLink } from "@/components/shared/open-in-maps-link"
 import {
   TrackedDirectionsLink,
@@ -149,6 +150,7 @@ export function AboutContact() {
                 </li>
               ))}
             </ul>
+            <HolidayHoursNote className="mt-5" />
           </div>
         </div>
 

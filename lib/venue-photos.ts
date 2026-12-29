@@ -28,6 +28,12 @@ export const VENUE_PHOTOS = {
     width: 2400,
     height: 1600,
   },
+  nightCrowd: {
+    src: "/images/about/13-night-crowd.jpg",
+    alt: "Guests at the bar with turntables and vinyl at Analogue Room in Solvang at night",
+    width: 2400,
+    height: 1600,
+  },
   craftBeer: {
     src: "/images/about/04-craft-beer.jpg",
     alt: "Craft beer at Analogue Room wine and beer bar in Solvang",

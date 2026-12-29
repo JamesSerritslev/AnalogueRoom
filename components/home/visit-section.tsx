@@ -1,4 +1,5 @@
 import { VisitSectionMap } from "@/components/home/visit-section-map"
+import { HolidayHoursNote } from "@/components/shared/holiday-hours-note"
 import {
   DEFAULT_ADDRESS,
   DEFAULT_HOURS,
@@ -81,6 +82,7 @@ export async function VisitSection() {
               </div>
             ))}
           </div>
+          <HolidayHoursNote className="mt-6" />
         </div>
 
         <div className="bg-coal p-6 text-cream text-left sm:p-8 md:p-10 lg:p-12">

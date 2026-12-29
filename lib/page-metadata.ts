@@ -15,11 +15,23 @@ const INDEXABLE_ROBOTS = {
   follow: true,
 } as const
 
+type OgImage = {
+  url: string
+  width: number
+  height: number
+  type?: "image/png" | "image/jpeg" | "image/webp"
+  alt: string
+}
+
 type PageSeoInput = {
   title: string
   description: string
-  keywords: string[]
+  keywords?: string[]
   path: string
+  ogType?: "website" | "article"
+  ogImage?: OgImage
+  publishedTime?: string
+  modifiedTime?: string
 }
 
 /** Keep meta descriptions in the 150–160 character window crawlers expect. */
@@ -41,6 +53,10 @@ export function buildPageMetadata({
   description,
   keywords,
   path,
+  ogType = "website",
+  ogImage = OG_IMAGE,
+  publishedTime,
+  modifiedTime,
 }: PageSeoInput): Metadata {
   const url = path.startsWith("/") ? path : `/${path}`
   const metaDescription = clipMetaDescription(description)
@@ -48,22 +64,25 @@ export function buildPageMetadata({
   return {
     title: { absolute: title },
     description: metaDescription,
-    keywords,
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: { canonical: url },
     openGraph: {
       title,
       description: metaDescription,
       siteName: SITE_NAME,
       locale: "en_US",
-      type: "website",
+      type: ogType,
       url,
-      images: [OG_IMAGE],
+      images: [ogImage],
+      ...(ogType === "article" && publishedTime
+        ? { publishedTime, modifiedTime: modifiedTime ?? publishedTime }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: metaDescription,
-      images: [OG_IMAGE.url],
+      images: [ogImage.url],
     },
     robots: INDEXABLE_ROBOTS,
   }

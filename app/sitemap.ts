@@ -5,6 +5,7 @@ import {
   DRINKS_MENU_PATH,
   FOOD_MENU_PATH,
   HOST_EVENT_PATH,
+  NEW_YEARS_SOLVANG_PATH,
   OKTOBERFEST_SOLVANG_PATH,
   PRIVACY_PATH,
   VIN_ILO_PATH,
@@ -65,6 +66,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.95,
       images: [ogImage],
+    },
+    {
+      path: NEW_YEARS_SOLVANG_PATH,
+      changeFrequency: "weekly",
+      priority: 0.95,
+      lastModified: new Date("2026-12-28"),
+      images: [`${base}/images/about/03-bar-night.jpg`],
     },
     {
       path: VIN_ILO_PATH,

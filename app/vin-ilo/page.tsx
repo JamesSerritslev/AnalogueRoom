@@ -15,7 +15,7 @@ import {
   getVenuePhoneTelHref,
 } from "@/lib/venue-location"
 
-const PAGE_TITLE = "Vin-Ilo x Analogue Room · Chef Valerie Chique"
+const PAGE_TITLE = "VIN-ILO x Analogue Room · Chef Valerie Chique"
 const PAGE_DESCRIPTION =
   "Vin-Ilo x Analogue Room with Chef Valerie Chique. One night and two seatings on Tuesday, January 19: a five-course menu and wine pairing. Ten seats each."
 

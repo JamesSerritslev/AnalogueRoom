@@ -11,6 +11,7 @@ import {
   VENUE_STREET_ADDRESS,
 } from "@/lib/venue-location"
 import { DEFAULT_INSTAGRAM_URL } from "@/lib/content-defaults"
+import { getNewYearsSpecialOpeningHours } from "@/lib/venue-hours"
 
 /**
  * Invisible LocalBusiness / BarOrPub JSON-LD for search engines.
@@ -20,6 +21,7 @@ export function LocalBusinessJsonLd() {
   const siteUrl = getSiteUrl()
   const [lng, lat] = VENUE_LNG_LAT
   const phone = getVenuePhoneDisplay()
+  const specialHours = getNewYearsSpecialOpeningHours()
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -51,6 +53,9 @@ export function LocalBusinessJsonLd() {
       opens: row.opens,
       closes: row.closes,
     })),
+    ...(specialHours.length
+      ? { specialOpeningHoursSpecification: specialHours }
+      : {}),
     sameAs: [DEFAULT_INSTAGRAM_URL],
   }
 

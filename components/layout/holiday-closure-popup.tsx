@@ -1,6 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import {
+  dateKey,
+  pacificDate,
+  shiftKey,
+  thanksgivingKey,
+} from "@/lib/venue-hours"
 
 type HolidayNotice = {
   id: string
@@ -10,38 +16,6 @@ type HolidayNotice = {
 }
 
 const LEAD_DAYS = 3
-
-function pacificDate(now: Date): { year: number; month: number; day: number } {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Los_Angeles",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(now)
-  const value = (type: string) => Number(parts.find((part) => part.type === type)?.value)
-  return { year: value("year"), month: value("month"), day: value("day") }
-}
-
-function dateKey(year: number, month: number, day: number): number {
-  return year * 10000 + month * 100 + day
-}
-
-/** Fourth Thursday in November. */
-function thanksgivingKey(year: number): number {
-  const first = new Date(Date.UTC(year, 10, 1))
-  const weekday = first.getUTCDay()
-  const firstThursday = 1 + ((4 - weekday + 7) % 7)
-  return dateKey(year, 11, firstThursday + 21)
-}
-
-function shiftKey(key: number, days: number): number {
-  const year = Math.floor(key / 10000)
-  const month = Math.floor((key % 10000) / 100)
-  const day = key % 100
-  const date = new Date(Date.UTC(year, month - 1, day))
-  date.setUTCDate(date.getUTCDate() + days)
-  return dateKey(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate())
-}
 
 export function holidayNoticeFor(now = new Date()): HolidayNotice | null {
   const { year, month, day } = pacificDate(now)
@@ -56,12 +30,30 @@ export function holidayNoticeFor(now = new Date()): HolidayNotice | null {
     }
   }
 
+  const christmasDay = dateKey(year, 12, 25)
   const winterStart = dateKey(year, 12, 24 - LEAD_DAYS)
-  const newYearsDay = dateKey(year + 1, 1, 1)
-  if (today >= winterStart && today <= newYearsDay) {
+  if (today >= winterStart && today <= christmasDay) {
     return {
-      id: `winter-holidays-${year}`,
-      message: "Closed Christmas Day and New Year's Day.",
+      id: `christmas-${year}`,
+      message: "Closed Christmas Day.",
+      barSpace: "6.5rem",
+    }
+  }
+
+  const dayAfterChristmas = dateKey(year, 12, 26)
+  const newYearsEve = dateKey(year, 12, 31)
+  const newYearsDay = dateKey(year + 1, 1, 1)
+  if (today >= dayAfterChristmas && today <= newYearsEve) {
+    return {
+      id: `new-years-eve-${year}`,
+      message: "Open late on New Year's Eve.\nClosed New Year's Day.",
+      barSpace: "6.5rem",
+    }
+  }
+  if (today === newYearsDay) {
+    return {
+      id: `new-years-day-${year + 1}`,
+      message: "Closed New Year's Day.",
       barSpace: "6.5rem",
     }
   }
@@ -108,7 +100,7 @@ export function HolidayClosurePopup() {
       <style>{`:root{--holiday-bar-h:${notice.barSpace}}`}</style>
       <div className="flex items-start gap-4">
         <div className="min-w-0 flex-1">
-          <p className="max-w-[720px] font-display text-[clamp(22px,3vw,32px)] leading-[1.1]">
+          <p className="max-w-[720px] whitespace-pre-line pr-14 font-display text-[clamp(20px,3vw,32px)] leading-[1.15] sm:pr-0">
             {notice.message}
           </p>
         </div>
